@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login JWT</title>
+</head>
+<body>
+  <h2>Login con JWT</h2>
+  <input id="user" placeholder="Usuario"><br>
+  <input id="pass" placeholder="Contraseña" type="password"><br>
+  <button onclick="login()">Iniciar sesión</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function login() {
+      const res = await fetch("http://localhost:4000/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          username: document.getElementById("user").value,
+          password: document.getElementById("pass").value
+        })
+      });
+      const data = await res.json();
+      document.getElementById("result").innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
